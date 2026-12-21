@@ -18,7 +18,32 @@ out/
 output/
 Debug/
 Release/
+x64/
+x86/
 
 # Временные файлы
 *.tmp
 *.log
+
+# Служебные файлы Visual Studio
+.vs/
+*.vcxproj.user
+*.suo
+*.user
+*.VC.db
+*.VC.opendb
+
+# Файлы компиляции и отладки
+*.pdb
+*.ilk
+*.idb
+*.ipch
+*.tlog
+*.pch
+*.iobj
+*.ipdb
+*.exp
+*.lastbuildstate
+
+# Установленные зависимости vcpkg
+vcpkg_installed/
