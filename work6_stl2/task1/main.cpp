@@ -3,22 +3,28 @@
 #include <algorithm>
 #include <concepts>
 #include <cstdlib>
+#include <deque>
+#include <list>
+#include <set>
+#include <array>
 
 template<typename T>
 concept ConceptForContainer = requires(T& contArr)
 {
-    contArr.begin();
-    contArr.end();
-    contArr.erase(contArr.begin(), contArr.end());
-    std::unique(contArr.begin(), contArr.end());
+    std::ranges::sort(contArr);
+    std::ranges::unique(contArr); // dli yvnosti trebovania
+    contArr.erase(
+        std::ranges::unique(contArr).begin(),
+        std::ranges::unique(contArr).end()
+    );
 };
 
 template<ConceptForContainer T>
 void functionDelete (T& cont)
 {
-    std::sort(cont.begin(), cont.end());
-    const auto it = std::unique(cont.begin(), cont.end());
-    cont.erase(it, cont.end());
+    std::ranges::sort(cont);
+    const auto result = std::ranges::unique(cont);
+    cont.erase(result.begin(), result.end());
 }
 
 int main()
