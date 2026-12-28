@@ -18,6 +18,8 @@ out/
 output/
 Debug/
 Release/
+RelWithDebInfo/
+MinSizeRel/
 x64/
 x86/
 
@@ -45,5 +47,26 @@ x86/
 *.exp
 *.lastbuildstate
 
+# Служебные файлы CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+install_manifest.txt
+cmake-build-*/
+Testing/
+
+# Служебные файлы Ninja
+build.ninja
+rules.ninja
+.ninja_deps
+.ninja_log
+
 # Установленные зависимости vcpkg
 vcpkg_installed/
+
+# Локальные настройки и учётные данные
+.env
+.env.local
